@@ -1,3 +1,28 @@
+# Btrfs shared options
+type btrfs-flags-1 = [
+    --extents(-e)  # Print only extent info: extent and device trees
+    --device(-d)  # Print only device info: tree root, chunk and device trees
+    --roots(-r)  # Print only short root node info
+    --backups(-R)  # Print short root node info and backup root info
+    --uuid(-u)  # Print only the uuid tree
+    --block(-b)  # Print info from the specified BLOCK only
+    --tree(-t)  # Print only tree with the given ID
+    --follow  # Use with -b, to show all children tree blocks of <block_num>
+    --noscan  # Do not scan the devices from the filesystem
+    --bfs  # Breadth-first traversal of the trees, print nodes, then leaves
+    --dfs  # Depth-first traversal of the trees
+]
+
+# Btrfs shared options
+type btrfs-flags-2 = [
+    --raw(-b)  # Show raw numbers in bytes
+    --human-readable(-h)  # Show human friendly numbers, base 1024
+    --kbytes(-k)  # Show sizes in KiB, or kB with --si
+    --mbytes(-m)  # Show sizes in MiB, or MB with --si
+    --gbytes(-g)  # Show sizes in GiB, or GB with --si
+    --tbytes(-t)  # Show sizes in TiB, or TB with --si
+]
+
 # Display help information
 extern "btrfs" [
 
@@ -79,14 +104,9 @@ extern "btrfs subvolume" [
 	--sort					# List the subvolume in order
 	--rootid(-r)					# Show rootid of the subvolume
 	--uuid(-u)					# Show uuid of the subvolume
-	--raw(-b)					# Show raw numbers in bytes
-	--human-readable(-h)					# Show human friendly numbers, base 1024
+	...btrfs-flags-2
 	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
 	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes(-k)					# Show sizes in KiB, or kB with --si
-	--mbytes(-m)					# Show sizes in MiB, or MB with --si
-	--gbytes(-g)					# Show sizes in GiB, or GB with --si
-	--tbytes(-t)					# Show sizes in TiB, or TB with --si
 	...args
 ]
 
@@ -101,32 +121,8 @@ extern "btrfs filesystem" [
 	--gbytes(-g)					# Show sizes in GiB, or GB with --si
 	--tbytes(-t)					# Show sizes in TiB, or TB with --si
 	--summarize(-s)					# Display only a total for each argument
-	--raw					# Show raw numbers in bytes
-	--human-readable					# Show human friendly numbers, base 1024
-	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
-	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes					# Show sizes in KiB, or kB with --si
-	--mbytes					# Show sizes in MiB, or MB with --si
-	--gbytes					# Show sizes in GiB, or GB with --si
-	--tbytes					# Show sizes in TiB, or TB with --si
 	--all-devices(-d)					# Show only disks under /dev containing btrfs filesystem
-	--mounted(-m)					# Show only mounted btrfs
-	--raw					# Show raw numbers in bytes
-	--human-readable					# Show human friendly numbers, base 1024
-	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
-	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes					# Show sizes in KiB, or kB with --si
-	--mbytes					# Show sizes in MiB, or MB with --si
-	--gbytes					# Show sizes in GiB, or GB with --si
-	--tbytes					# Show sizes in TiB, or TB with --si
-	--raw(-b)					# Show raw numbers in bytes
-	--human-readable(-h)					# Show human friendly numbers, base 1024
-	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
-	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes(-k)					# Show sizes in KiB, or kB with --si
-	--mbytes(-m)					# Show sizes in MiB, or MB with --si
-	--gbytes(-g)					# Show sizes in GiB, or GB with --si
-	--tbytes(-t)					# Show sizes in TiB, or TB with --si
+	--mounted					# Show only mounted btrfs
 	...args
 ]
 
@@ -145,14 +141,9 @@ extern "btrfs device" [
 	--forget(-u)					# Unregister a given device or all stale devices
 	--check(-c)					# Return non-zero if any stat counter is not zero
 	--reset(-z)					# Show current stats and reset values to zero
-	--raw(-b)					# Show raw numbers in bytes
-	--human-readable(-h)					# Show human friendly numbers, base 1024
+	...btrfs-flags-2
 	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
 	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes(-k)					# Show sizes in KiB, or kB with --si
-	--mbytes(-m)					# Show sizes in MiB, or MB with --si
-	--gbytes(-g)					# Show sizes in GiB, or GB with --si
-	--tbytes(-t)					# Show sizes in TiB, or TB with --si
 	...args
 ]
 
@@ -171,17 +162,7 @@ extern "btrfs rescue" [
 # query various internal information
 extern "btrfs inspect-internal" [
 	--id					# Specify the DEVICE-ID to query
-	--extents(-e)					# Print only extent info: extent and device trees
-	--device(-d)					# Print only device info: tree root, chunk and device trees
-	--roots(-r)					# Print only short root node info
-	--backups(-R)					# Print short root node info and backup root info
-	--uuid(-u)					# Print only the uuid tree
-	--block(-b)					# Print info from the specified BLOCK only
-	--tree(-t)					# Print only tree with the given ID
-	--follow					# Use with -b, to show all children tree blocks of <block_num>
-	--noscan					# Do not scan the devices from the filesystem
-	--bfs					# Breadth-first traversal of the trees, print nodes, then leaves
-	--dfs					# Depth-first traversal of the trees
+	...btrfs-flags-1
 	--full(-f)					# Print full superblock information, backup roots etc.
 	--all(-a)					# Print information about all superblocks
 	--super(-s)					# Specify which SUPER-BLOCK copy to print out
@@ -273,32 +254,11 @@ extern "btrfs find-new" [
 extern "btrfs show" [
 	--rootid(-r)					# Show rootid of the subvolume
 	--uuid(-u)					# Show uuid of the subvolume
-	--raw(-b)					# Show raw numbers in bytes
-	--human-readable(-h)					# Show human friendly numbers, base 1024
+	...btrfs-flags-2
 	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
 	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes(-k)					# Show sizes in KiB, or kB with --si
-	--mbytes(-m)					# Show sizes in MiB, or MB with --si
-	--gbytes(-g)					# Show sizes in GiB, or GB with --si
-	--tbytes(-t)					# Show sizes in TiB, or TB with --si
 	--all-devices(-d)					# Show only disks under /dev containing btrfs filesystem
-	--mounted(-m)					# Show only mounted btrfs
-	--raw					# Show raw numbers in bytes
-	--human-readable					# Show human friendly numbers, base 1024
-	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
-	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes					# Show sizes in KiB, or kB with --si
-	--mbytes					# Show sizes in MiB, or MB with --si
-	--gbytes					# Show sizes in GiB, or GB with --si
-	--tbytes					# Show sizes in TiB, or TB with --si
-	--raw					# Show raw numbers in bytes
-	--human-readable					# Show human friendly numbers, base 1024
-	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
-	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes					# Show sizes in KiB, or kB with --si
-	--mbytes					# Show sizes in MiB, or MB with --si
-	--gbytes					# Show sizes in GiB, or GB with --si
-	--tbytes					# Show sizes in TiB, or TB with --si
+	--mounted					# Show only mounted btrfs
 	--sort					# List qgroups sorted by specified items
 	--sync					# Force sync of the filesystem before getting info
 	...args
@@ -318,14 +278,9 @@ extern "btrfs {gen,ogen,rootid,path}" [
 
 # Show space usage information for a mount point
 extern "btrfs df" [
-	--raw(-b)					# Show raw numbers in bytes
-	--human-readable(-h)					# Show human friendly numbers, base 1024
+	...btrfs-flags-2
 	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
 	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes(-k)					# Show sizes in KiB, or kB with --si
-	--mbytes(-m)					# Show sizes in MiB, or MB with --si
-	--gbytes(-g)					# Show sizes in GiB, or GB with --si
-	--tbytes(-t)					# Show sizes in TiB, or TB with --si
 	...args
 ]
 
@@ -340,20 +295,10 @@ extern "btrfs du" [
 	--mbytes					# Show sizes in MiB, or MB with --si
 	--gbytes					# Show sizes in GiB, or GB with --si
 	--tbytes					# Show sizes in TiB, or TB with --si
-	--extents(-e)					# Print only extent info: extent and device trees
-	--device(-d)					# Print only device info: tree root, chunk and device trees
-	--roots(-r)					# Print only short root node info
-	--backups(-R)					# Print short root node info and backup root info
-	--uuid(-u)					# Print only the uuid tree
-	--block(-b)					# Print info from the specified BLOCK only
-	--tree(-t)					# Print only tree with the given ID
-	--follow					# Use with -b, to show all children tree blocks of <block_num>
-	--noscan					# Do not scan the devices from the filesystem
-	--bfs					# Breadth-first traversal of the trees, print nodes, then leaves
-	--dfs					# Depth-first traversal of the trees
+	...btrfs-flags-1
 	--full(-f)					# Print full superblock information, backup roots etc.
 	--all(-a)					# Print information about all superblocks
-	--super(-s)					# Specify which SUPER-BLOCK copy to print out
+	--super					# Specify which SUPER-BLOCK copy to print out
 	--force(-F)					# Attempt to dump superblocks with bad magic
 	--bytenr					# Specify alternate superblock OFFSET
 	...args
@@ -379,14 +324,6 @@ extern "btrfs label" [
 
 # Show detailed information about internal filesystem usage.
 extern "btrfs usage" [
-	--raw(-b)					# Show raw numbers in bytes
-	--human-readable(-h)					# Show human friendly numbers, base 1024
-	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
-	--si					# Use 1000 as a base (kB, MB, GB, TB)
-	--kbytes(-k)					# Show sizes in KiB, or kB with --si
-	--mbytes(-m)					# Show sizes in MiB, or MB with --si
-	--gbytes(-g)					# Show sizes in GiB, or GB with --si
-	--tbytes(-t)					# Show sizes in TiB, or TB with --si
 	--raw(-b)					# Show raw numbers in bytes
 	--human-readable(-h)					# Show human friendly numbers, base 1024
 	--iec					# Use 1024 as a base (KiB, MiB, GiB, TiB)
@@ -518,17 +455,7 @@ extern "btrfs min-dev-size" [
 
 # Dump tree structures from a given device
 extern "btrfs dump-tree" [
-	--extents(-e)					# Print only extent info: extent and device trees
-	--device(-d)					# Print only device info: tree root, chunk and device trees
-	--roots(-r)					# Print only short root node info
-	--backups(-R)					# Print short root node info and backup root info
-	--uuid(-u)					# Print only the uuid tree
-	--block(-b)					# Print info from the specified BLOCK only
-	--tree(-t)					# Print only tree with the given ID
-	--follow					# Use with -b, to show all children tree blocks of <block_num>
-	--noscan					# Do not scan the devices from the filesystem
-	--bfs					# Breadth-first traversal of the trees, print nodes, then leaves
-	--dfs					# Depth-first traversal of the trees
+	...btrfs-flags-1
 	...args
 ]
 

@@ -1,3 +1,13 @@
+# Apk shared options
+type apk-flags-1 = [
+    --simulate(-s)  # Simulate the requested operation
+    --clean-protected  # Don't create .apk-new files
+    --overlay-from-stdin  # Read list of overlay files from stdin
+    --no-scripts  # Don't execute any scripts
+    --no-commit-hooks  # Skip pre/post hook scripts
+    --initramfs-diskless-boot  # Enables options for diskless initramfs boot
+]
+
 # Show help
 extern "apk" [
 
@@ -6,12 +16,7 @@ extern "apk" [
 
 # Add packages
 extern "apk add" [
-	--simulate(-s)					# Simulate the requested operation
-	--clean-protected					# Don't create .apk-new files
-	--overlay-from-stdin					# Read list of overlay files from stdin
-	--no-scripts					# Don't execute any scripts
-	--no-commit-hooks					# Skip pre/post hook scripts
-	--initramfs-diskless-boot					# Enables options for diskless initramfs boot
+	...apk-flags-1
 	--initdb					# Initialize database
 	--upgrade(-u)					# Prefer to upgrade package
 	--latest(-l)					# Select latest version of package
@@ -21,24 +26,14 @@ extern "apk add" [
 
 # Remove packages
 extern "apk del" [
-	--simulate(-s)					# Simulate the requested operation
-	--clean-protected					# Don't create .apk-new files
-	--overlay-from-stdin					# Read list of overlay files from stdin
-	--no-scripts					# Don't execute any scripts
-	--no-commit-hooks					# Skip pre/post hook scripts
-	--initramfs-diskless-boot					# Enables options for diskless initramfs boot
+	...apk-flags-1
 	--rdepends(-r)					# Remove unneeded dependencies too
 	...args
 ]
 
 # Repair package
 extern "apk fix" [
-	--simulate(-s)					# Simulate the requested operation
-	--clean-protected					# Don't create .apk-new files
-	--overlay-from-stdin					# Read list of overlay files from stdin
-	--no-scripts					# Don't execute any scripts
-	--no-commit-hooks					# Skip pre/post hook scripts
-	--initramfs-diskless-boot					# Enables options for diskless initramfs boot
+	...apk-flags-1
 	--depends(-d)					# Fix all dependencies too
 	--reinstall(-r)					# Reinstall the package
 	--upgrade(-u)					# Prefer to upgrade package
@@ -97,12 +92,7 @@ extern "apk search" [
 
 # Upgrade installed packages
 extern "apk upgrade" [
-	--simulate(-s)					# Simulate the requested operation
-	--clean-protected					# Don't create .apk-new files
-	--overlay-from-stdin					# Read list of overlay files from stdin
-	--no-scripts					# Don't execute any scripts
-	--no-commit-hooks					# Skip pre/post hook scripts
-	--initramfs-diskless-boot					# Enables options for diskless initramfs boot
+	...apk-flags-1
 	--available(-a)					# Reset all packages to the provided versions
 	--latest(-l)					# Select latest version of package
 	--no-self-upgrade					# Don't do early upgrade of the apk

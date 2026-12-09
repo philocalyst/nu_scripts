@@ -1,3 +1,15 @@
+# Dotnet shared options
+type dotnet-flags-1 = [
+    --outdated  # List packages that have newer versions
+    --deprecated  # List packages that have been deprecated
+    --include-transitive  # List transitive and top-level packages
+    --include-prerelease  # Consider packages with prerelease versions
+    --highest-patch  # Consider only the packages with a matching major and minor version numbers
+    --highest-minor  # Consider only the packages with a matching major version number
+    --config  # Path to the NuGet config file to use
+    --source  # NuGet sources to use
+]
+
 # Path containing probing policy and assemblies to probe
 extern "dotnet" [
 
@@ -11,8 +23,7 @@ extern "dotnet add" [
 	--package-directory					# Directory to restore packages
 	--interactive					# Allow interactive input/action
 	--prerelease					# Allow prerelease packages to be installed
-	--interactive					# Allow interactive input/action
-	--package-source(-s)					# Package source name
+	--package-source					# Package source name
 	--path					# Path to certificate file
 	--store-password-in-clear-text					# Enable storing password for the certificate
 	--store-location					# Certificate store location
@@ -21,12 +32,10 @@ extern "dotnet add" [
 	--find-value					# Search the certificate store for the supplied value
 	--force(-f)					# Skip certificate validation
 	--configfile					# NuGet configuration file
-	--name(-n)					# Name of the source
-	--store-password-in-clear-text					# Enable storing portable package source credentials
+	--name					# Name of the source
 	--valid-authentication-types					# Comma-separated list of valid authentication types
-	--configfile					# NuGet configuration file
 	--in-root					# Place project in root of the solution
-	--solution-folder(-s)					# Destination solution folder path to add the projects
+	--solution-folder					# Destination solution folder path to add the projects
 	...args
 ]
 
@@ -69,16 +78,8 @@ extern "dotnet help" [
 
 # List project references
 extern "dotnet list" [
-	--outdated					# List packages that have newer versions
-	--deprecated					# List packages that have been deprecated
-	--include-transitive					# List transitive and top-level packages
-	--include-prerelease					# Consider packages with prerelease versions
-	--highest-patch					# Consider only the packages with a matching major and minor version numbers
-	--highest-minor					# Consider only the packages with a matching major version number
-	--config					# Path to the NuGet config file to use
-	--source					# NuGet sources to use
+	...dotnet-flags-1
 	--interactive					# Allow interactive input/action
-	--configfile					# NuGet configuration file
 	--configfile					# NuGet configuration file
 	--global(-g)					# List user-wide global tools
 	--local					# List local tools
@@ -121,45 +122,18 @@ extern "dotnet nuget" [
 	--force(-f)					# Skip certificate validation
 	--configfile					# NuGet configuration file
 	--name(-n)					# Name of the source
-	--store-password-in-clear-text					# Enable storing portable package source credentials
 	--valid-authentication-types					# Comma-separated list of valid authentication types
-	--configfile					# NuGet configuration file
 	--force-english-output					# Run the application with locale set to English
-	--source(-s)					# Package source to use
+	--source					# Package source to use
 	--non-interactive					# Don't prompt for user input or confirmations
 	--no-service-endpoint					# Doesn't append \"api/v2/package\" to the source URL
 	--interactive					# Allow interactive input/action
-	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--force-english-output					# Run the application with locale set to English
 	--clear(-c)					# Clear the selected local resources or cache location
 	--list(-l)					# List the selected local resources or cache location
-	--force-english-output					# Run the application with locale set to English
-	--source(-s)					# Package source to use
 	--symbol-source					# Symbol server URL to use
 	--disable-buffering(-d)					# Disable buffering when pushing to an HTTP server
-	--no-symbols(-n)					# Doesn't push symbols
-	--no-service-endpoint					# Doesn't append \"api/v2/package\" to the source URL
-	--interactive					# Allow interactive input/action
+	--no-symbols					# Doesn't push symbols
 	--skip-duplicate					# Treat any 409 Conflict response as a warning
-	--package-source(-s)					# Package source name
-	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--package-source(-s)					# Package source name
-	--path					# Path to certificate file
-	--store-password-in-clear-text					# Enable storing password for the certificate
-	--store-location					# Certificate store location
-	--store-name					# Certificate store name
-	--find-by					# Search method to find certificate in certificate store
-	--find-value					# Search the certificate store for the supplied value
-	--force(-f)					# Skip certificate validation
-	--configfile					# NuGet configuration file
-	--source(-s)					# Path to the package source
-	--store-password-in-clear-text					# Enable storing portable package source credentials
-	--valid-authentication-types					# Comma-separated list of valid authentication types
-	--configfile					# NuGet configuration file
 	--all					# Specify that all verifications possible should be performed
 	...args
 ]
@@ -167,30 +141,18 @@ extern "dotnet nuget" [
 # Create a NuGet package
 extern "dotnet pack" [
 	--no-restore(-n)					# Add the reference without performing restore preview and compatibility check
-	--source(-s)					# NuGet package source to use during the restore
 	--package-directory					# Directory to restore packages
 	--interactive					# Allow interactive input/action
 	--prerelease					# Allow prerelease packages to be installed
-	--outdated					# List packages that have newer versions
-	--deprecated					# List packages that have been deprecated
-	--include-transitive					# List transitive and top-level packages
-	--include-prerelease					# Consider packages with prerelease versions
-	--highest-patch					# Consider only the packages with a matching major and minor version numbers
-	--highest-minor					# Consider only the packages with a matching major version number
-	--config					# Path to the NuGet config file to use
-	--source					# NuGet sources to use
-	--interactive					# Allow interactive input/action
+	...dotnet-flags-1
 	--output(-o)					# Output directory to place built packages
 	--no-build					# Don't build the project before packing
 	--include-symbols					# Include packages with symbols in output directory
 	--include-source					# Include PDBs and source files
 	--serviceable(-s)					# Set the serviceable flag in the package
 	--nologo					# Don't display the startup banner or the copyright message
-	--interactive					# Allow interactive input/action
-	--no-restore					# Don't restore the project before building
 	--no-dependencies					# Don't build P2P references
 	--force					# Force all dependencies to be resolved
-	--interactive					# Allow interactive input/action
 	...args
 ]
 
@@ -212,7 +174,6 @@ extern "dotnet publish" [
 extern "dotnet remove" [
 	--package-source(-s)					# Package source name
 	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
 	--interactive					# Allow interactive input/action
 	...args
 ]
@@ -232,13 +193,8 @@ extern "dotnet restore" [
 	--locked-mode					# Don't allow updating project lock file
 	--lock-file-path					# Output location where project lock file is written
 	--force-evaluate					# Force restore to reevaluate all dependencies
-	--configfile					# NuGet configuration file to use
 	--add-source					# Add an additional NuGet package source to use during installation
 	--tool-manifest					# Path to the manifest file
-	--disable-parallel					# Prevent restoring multiple projects in parallel
-	--ignore-failed-sources					# Treat package source failures as warnings
-	--no-cache					# Don't cache packages and HTTP requests
-	--interactive					# Allow interactive input/action
 	...args
 ]
 
@@ -281,13 +237,8 @@ extern "dotnet store" [
 	--working-dir(-w)					# Working directory used by the command
 	--skip-optimization					# Skip the optimization phase
 	--skip-symbols					# Skip creating symbol files
-	--configfile					# NuGet configuration file to use
 	--add-source					# Add an additional NuGet package source to use during installation
 	--tool-manifest					# Path to the manifest file
-	--disable-parallel					# Prevent restoring multiple projects in parallel
-	--ignore-failed-sources					# Treat package source failures as warnings
-	--no-cache					# Don't cache packages and HTTP requests
-	--interactive					# Allow interactive input/action
 	...args
 ]
 
@@ -328,46 +279,14 @@ extern "dotnet tool" [
 	--project(-p)					# Path to the project file to run
 	--no-launch-profile					# Don't attempt to use launchSettings.json
 	--no-build					# Don't build the project before running
-	--interactive					# Allow interactive input/action
 	--no-restore					# Don't restore the project before building
-	--no-dependencies					# Don't restore P2P references
-	--force					# Force all dependencies to be resolved
 	--global(-g)					# Specify that the installation is user-wide
 	--local					# Specify a local tool installation
 	--tool-path					# Directory where the tool will be installed
-	--configfile					# NuGet configuration file to use
 	--tool-manifest					# Path to the manifest file
 	--add-source					# Add an additional NuGet package source to use during installation
-	--disable-parallel					# Prevent restoring multiple projects in parallel
-	--ignore-failed-sources					# Treat package source failures as warnings
-	--no-cache					# Don't cache packages and HTTP requests
-	--interactive					# Allow interactive input/action
-	--global(-g)					# Specify that the tool to be removed is from a user-wide installation
-	--local					# Specify that the tool to be removed is a local tool
-	--tool-path					# Directory containing the tool to uninstall
-	--tool-manifest					# Path to the manifest file
-	--global(-g)					# Specify that the update is for a user-wide tool
-	--tool-path					# Directory containing the tool to update
-	--local					# Specify that the tool to be updated is a local tool
-	--configfile					# NuGet configuration file to use
-	--add-source					# Add an additional NuGet package source to use during the update
-	--tool-manifest					# Path to the manifest file
-	--disable-parallel					# Prevent restoring multiple projects in parallel
-	--ignore-failed-sources					# Treat package source failures as warnings
-	--no-cache					# Don't cache packages and HTTP requests
-	--interactive					# Allow interactive input/action
-	--global(-g)					# List user-wide global tools
-	--local					# List local tools
-	--tool-path					# Directory containing the tools to list
 	--detail					# Show detail result of the query
 	--prerelease					# Include pre-release packages
-	--configfile					# NuGet configuration file to use
-	--add-source					# Add an additional NuGet package source to use during installation
-	--tool-manifest					# Path to the manifest file
-	--disable-parallel					# Prevent restoring multiple projects in parallel
-	--ignore-failed-sources					# Treat package source failures as warnings
-	--no-cache					# Don't cache packages and HTTP requests
-	--interactive					# Allow interactive input/action
 	...args
 ]
 
@@ -380,20 +299,10 @@ extern "dotnet vstest" [
 # Add a NuGet package reference
 extern "dotnet package" [
 	--no-restore(-n)					# Add the reference without performing restore preview and compatibility check
-	--source(-s)					# NuGet package source to use during the restore
 	--package-directory					# Directory to restore packages
 	--interactive					# Allow interactive input/action
 	--prerelease					# Allow prerelease packages to be installed
-	--outdated					# List packages that have newer versions
-	--deprecated					# List packages that have been deprecated
-	--include-transitive					# List transitive and top-level packages
-	--include-prerelease					# Consider packages with prerelease versions
-	--highest-patch					# Consider only the packages with a matching major and minor version numbers
-	--highest-minor					# Consider only the packages with a matching major version number
-	--config					# Path to the NuGet config file to use
-	--source					# NuGet sources to use
-	--interactive					# Allow interactive input/action
-	--interactive					# Allow interactive input/action
+	...dotnet-flags-1
 	...args
 ]
 
@@ -414,18 +323,6 @@ extern "dotnet client-cert" [
 	--find-value					# Search the certificate store for the supplied value
 	--force(-f)					# Skip certificate validation
 	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--package-source(-s)					# Package source name
-	--configfile					# NuGet configuration file
-	--package-source(-s)					# Package source name
-	--path					# Path to certificate file
-	--store-password-in-clear-text					# Enable storing password for the certificate
-	--store-location					# Certificate store location
-	--store-name					# Certificate store name
-	--find-by					# Search method to find certificate in certificate store
-	--find-value					# Search the certificate store for the supplied value
-	--force(-f)					# Skip certificate validation
-	--configfile					# NuGet configuration file
 	...args
 ]
 
@@ -435,14 +332,7 @@ extern "dotnet source" [
 	--store-password-in-clear-text					# Enable storing portable package source credentials
 	--valid-authentication-types					# Comma-separated list of valid authentication types
 	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
-	--configfile					# NuGet configuration file
 	--source(-s)					# Path to the package source
-	--store-password-in-clear-text					# Enable storing portable package source credentials
-	--valid-authentication-types					# Comma-separated list of valid authentication types
-	--configfile					# NuGet configuration file
 	...args
 ]
 
@@ -500,14 +390,11 @@ extern "dotnet update" [
 	--find-value					# Search the certificate store for the supplied value
 	--force(-f)					# Skip certificate validation
 	--configfile					# NuGet configuration file
-	--source(-s)					# Path to the package source
-	--store-password-in-clear-text					# Enable storing portable package source credentials
+	--source					# Path to the package source
 	--valid-authentication-types					# Comma-separated list of valid authentication types
-	--configfile					# NuGet configuration file
 	--global(-g)					# Specify that the update is for a user-wide tool
 	--tool-path					# Directory containing the tool to update
 	--local					# Specify that the tool to be updated is a local tool
-	--configfile					# NuGet configuration file to use
 	--add-source					# Add an additional NuGet package source to use during the update
 	--tool-manifest					# Path to the manifest file
 	--disable-parallel					# Prevent restoring multiple projects in parallel
@@ -535,10 +422,6 @@ extern "dotnet install" [
 	--ignore-failed-sources					# Treat package source failures as warnings
 	--no-cache					# Don't cache packages and HTTP requests
 	--interactive					# Allow interactive input/action
-	--global(-g)					# Specify that the tool to be removed is from a user-wide installation
-	--local					# Specify that the tool to be removed is a local tool
-	--tool-path					# Directory containing the tool to uninstall
-	--tool-manifest					# Path to the manifest file
 	...args
 ]
 

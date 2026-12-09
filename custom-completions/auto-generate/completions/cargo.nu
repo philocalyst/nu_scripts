@@ -1,3 +1,41 @@
+# Cargo shared options
+type cargo-flags-1 = [
+    --color  # Coloring: auto, always, never
+    --config  # Override a configuration value (unstable)
+    --help(-h)  # Prints help information
+    --version(-V)  # Prints version information
+    --verbose(-v)  # Use verbose output (-vv very verbose/build.rs output)
+    --frozen  # Require Cargo.lock and cache are up to date
+    --locked  # Require Cargo.lock is up to date
+    --offline  # Run without accessing the network
+]
+
+# Cargo shared options
+type cargo-flags-2 = [
+    --jobs(-j)  # Number of parallel jobs, defaults to # of CPUs
+    --features  # Space or comma separated list of features to activate
+    --target-dir  # Directory for all generated artifacts
+    --manifest-path  # Path to Cargo.toml
+    --message-format  # Error format
+    --all-features  # Activate all available features
+    --no-default-features  # Do not activate the `default` feature
+    --ignore-rust-version  # Ignore `rust-version` specification in packages (unstable)
+]
+
+# Cargo shared options
+type cargo-flags-3 = [
+    --bin  # Build only the specified binary
+    --example  # Build only the specified example
+    --test  # Build only the specified test target
+    --bench  # Build only the specified bench target
+    --lib  # Build only this packages library
+    --bins  # Build all binaries
+    --examples  # Build all examples
+    --tests  # Build all tests
+    --benches  # Build all benches
+    --all-targets  # Build all targets
+]
+
 # Run `rustc --explain CODE`
 extern "cargo" [
 	--explain					# Run `rustc --explain CODE`
@@ -22,14 +60,9 @@ extern "cargo bench" [
 	--bench					# Benchmark only the specified bench target
 	--package(-p)					# Package to run benchmarks for
 	--exclude					# Exclude packages from the benchmark
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
-	--features					# Space or comma separated list of features to activate
+	...cargo-flags-2
 	--target					# Build for the target triple
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--lib					# Benchmark only this packages library
 	--bins					# Benchmark all binaries
@@ -40,17 +73,8 @@ extern "cargo bench" [
 	--no-run					# Compile, but dont run benchmarks
 	--all					# Alias for --workspace (deprecated)
 	--workspace					# Benchmark all packages in the workspace
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
 	--no-fail-fast					# Run all benchmarks regardless of failure
 	--unit-graph					# Output build graph in JSON (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -58,42 +82,19 @@ extern "cargo bench" [
 extern "cargo build" [
 	--package(-p)					# Package to build (see `cargo help pkgid`)
 	--exclude					# Exclude packages from the build
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
-	--bin					# Build only the specified binary
-	--example					# Build only the specified example
-	--test					# Build only the specified test target
-	--bench					# Build only the specified bench target
+	...cargo-flags-2
+	...cargo-flags-3
 	--profile					# Build artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
 	--target					# Build for the target triple
-	--target-dir					# Directory for all generated artifacts
 	--out-dir					# Copy final artifacts to this directory (unstable)
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--all					# Alias for --workspace (deprecated)
 	--workspace					# Build all packages in the workspace
-	--lib					# Build only this packages library
-	--bins					# Build all binaries
-	--examples					# Build all examples
-	--tests					# Build all tests
-	--benches					# Build all benches
-	--all-targets					# Build all targets
 	--release					# Build artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
 	--build-plan					# Output the build plan in JSON (unstable)
 	--unit-graph					# Output build graph in JSON (unstable)
 	--future-incompat-report					# Ouputs a future incompatibility report at the end of the build (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -101,17 +102,13 @@ extern "cargo build" [
 extern "cargo check" [
 	--package(-p)					# Package(s) to check
 	--exclude					# Exclude packages from the check
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
+	...cargo-flags-2
 	--bin					# Check only the specified binary
 	--example					# Check only the specified example
 	--test					# Check only the specified test target
 	--bench					# Check only the specified bench target
 	--profile					# Check artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
 	--target					# Check for the target triple
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
 	--color					# Coloring: auto, always, never
 	--config					# Override a configuration value (unstable)
 	--quiet(-q)					# No output printed to stdout
@@ -124,19 +121,8 @@ extern "cargo check" [
 	--benches					# Check all benches
 	--all-targets					# Check all targets
 	--release					# Check artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
 	--unit-graph					# Output build graph in JSON (unstable)
 	--future-incompat-report					# Ouputs a future incompatibility report at the end of the build (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
 	--help(-h)					# Prints help information
 	--version(-V)					# Prints version information
 	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
@@ -153,31 +139,17 @@ extern "cargo clean" [
 	--target					# Target triple to clean output for
 	--target-dir					# Directory for all generated artifacts
 	--profile					# Clean artifacts of the specified profile
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--release					# Whether or not to clean release artifacts
 	--doc					# Whether or not to clean just the documentation directory
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Reports any crates which will eventually stop compiling
 extern "cargo describe-future-incompatibilities" [
 	--id					# identifier of the report [generated by a Cargo command invocation
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
+	...cargo-flags-1
 	...args
 ]
 
@@ -186,7 +158,6 @@ extern "cargo doc" [
 	--package(-p)					# Package to document
 	--exclude					# Exclude packages from the build
 	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
-	--bin					# Document only the specified binary
 	--profile					# Build artifacts with the specified profile
 	--features					# Space or comma separated list of features to activate
 	--target					# Build for the target triple
@@ -201,8 +172,6 @@ extern "cargo doc" [
 	--workspace					# Document all packages in the workspace
 	--no-deps					# Dont build documentation for dependencies
 	--document-private-items					# Document private items
-	--lib					# Document only this packages library
-	--bins					# Document all binaries
 	--release					# Build artifacts in release mode, with optimizations
 	--all-features					# Activate all available features
 	--no-default-features					# Do not activate the `default` feature
@@ -214,39 +183,7 @@ extern "cargo doc" [
 	--frozen					# Require Cargo.lock and cache are up to date
 	--locked					# Require Cargo.lock is up to date
 	--offline					# Run without accessing the network
-	--package(-p)					# Package to document
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
-	--bin					# Build only the specified binary
-	--example					# Build only the specified example
-	--test					# Build only the specified test target
-	--bench					# Build only the specified bench target
-	--profile					# Build artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
-	--target					# Build for the target triple
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
-	--quiet(-q)					# No output printed to stdout
-	--open					# Opens the docs in a browser after the operation
-	--lib					# Build only this packages library
-	--bins					# Build all binaries
-	--examples					# Build all examples
-	--tests					# Build all tests
-	--benches					# Build all benches
-	--all-targets					# Build all targets
-	--release					# Build artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
-	--unit-graph					# Output build graph in JSON (unstable)
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
+	...cargo-flags-3
 	...args
 ]
 
@@ -254,15 +191,8 @@ extern "cargo doc" [
 extern "cargo fetch" [
 	--manifest-path					# Path to Cargo.toml
 	--target					# Fetch dependencies for the target triple
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -270,19 +200,14 @@ extern "cargo fetch" [
 extern "cargo fix" [
 	--package(-p)					# Package(s) to fix
 	--exclude					# Exclude packages from the fixes
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
+	...cargo-flags-2
 	--bin					# Fix only the specified binary
 	--example					# Fix only the specified example
 	--test					# Fix only the specified test target
 	--bench					# Fix only the specified bench target
 	--profile					# Build artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
 	--target					# Fix for the target triple
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--all					# Alias for --workspace (deprecated)
 	--workspace					# Fix all packages in the workspace
@@ -293,49 +218,26 @@ extern "cargo fix" [
 	--benches					# Fix all benches
 	--all-targets					# Fix all targets (default)
 	--release					# Fix artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
 	--broken-code					# Fix code even if it already has compiler errors
 	--edition					# Fix in preparation for the next edition
 	--edition-idioms					# Fix warnings to migrate to the idioms of an edition
 	--allow-no-vcs					# Fix code even if a VCS was not detected
 	--allow-dirty					# Fix code even if the working directory is dirty
 	--allow-staged					# Fix code even if the working directory has staged changes
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Generate the lockfile for a package
 extern "cargo generate-lockfile" [
 	--manifest-path					# Path to Cargo.toml
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # This subcommand has been removed
 extern "cargo git-checkout" [
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
+	...cargo-flags-1
 	...args
 ]
 
@@ -343,17 +245,10 @@ extern "cargo git-checkout" [
 extern "cargo init" [
 	--registry					# Registry to use
 	--name					# Set the resulting package name, defaults to the directory name
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--bin					# Use a binary (application) template [default]
 	--lib					# Use a library template
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -392,17 +287,6 @@ extern "cargo install" [
 	--locked					# Require Cargo.lock is up to date
 	--offline					# Run without accessing the network
 	--package(-p)					# Package to uninstall
-	--bin					# Only uninstall the binary NAME
-	--root					# Directory to uninstall packages from
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
-	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -410,16 +294,9 @@ extern "cargo install" [
 extern "cargo locate-project" [
 	--manifest-path					# Path to Cargo.toml
 	--message-format					# Output representation [possible values: json, plain]
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--workspace					# Locate Cargo.toml of the workspace root
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -427,30 +304,16 @@ extern "cargo locate-project" [
 extern "cargo login" [
 	--host					# Host to set the token for
 	--registry					# Registry to use
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Remove an API token from the registry locally
 extern "cargo logout" [
 	--registry					# Registry to use
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -459,18 +322,11 @@ extern "cargo metadata" [
 	--features					# Space or comma separated list of features to activate
 	--filter-platform					# Only include resolve dependencies matching the given target-triple
 	--manifest-path					# Path to Cargo.toml
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# Do not print cargo log messages
 	--all-features					# Activate all available features
 	--no-default-features					# Do not activate the `default` feature
 	--no-deps					# Output information only about the workspace members and dont fetch dependencies
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -478,17 +334,10 @@ extern "cargo metadata" [
 extern "cargo new" [
 	--registry					# Registry to use
 	--name					# Set the resulting package name, defaults to the directory name
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--bin					# Use a binary (application) template [default]
 	--lib					# Use a library template
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -499,16 +348,9 @@ extern "cargo owner" [
 	--index					# Registry index to modify owners for
 	--token					# API token to use when authenticating
 	--registry					# Registry to use
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--list(-l)					# List owners of a crate
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -519,8 +361,7 @@ extern "cargo package" [
 	--features					# Space or comma separated list of features to activate
 	--manifest-path					# Path to Cargo.toml
 	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--list(-l)					# Print files included in a package without making one
 	--no-verify					# Dont verify the contents by building them
@@ -528,12 +369,6 @@ extern "cargo package" [
 	--allow-dirty					# Allow dirty working directories to be packaged
 	--all-features					# Activate all available features
 	--no-default-features					# Do not activate the `default` feature
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -541,15 +376,8 @@ extern "cargo package" [
 extern "cargo pkgid" [
 	--package(-p)					# Argument to get the package ID specifier for
 	--manifest-path					# Path to Cargo.toml
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -564,35 +392,21 @@ extern "cargo publish" [
 	--features					# Space or comma separated list of features to activate
 	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
 	--registry					# Registry to publish to
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--no-verify					# Dont verify the contents by building them
 	--allow-dirty					# Allow dirty working directories to be packaged
 	--all-features					# Activate all available features
 	--no-default-features					# Do not activate the `default` feature
 	--dry-run					# Perform all checks without uploading
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Print a JSON representation of a Cargo.toml manifest.
 extern "cargo read-manifest" [
 	--manifest-path					# Path to Cargo.toml
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -601,104 +415,44 @@ extern "cargo run" [
 	--bin					# Name of the bin target to run
 	--example					# Name of the example target to run
 	--package(-p)					# Package with the target to run
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
+	...cargo-flags-2
 	--profile					# Build artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
 	--target					# Build for the target triple
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--release					# Build artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
 	--unit-graph					# Output build graph in JSON (unstable)
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Compile a package, and pass extra options to the compiler
 extern "cargo rustc" [
 	--package(-p)					# Package to build
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
-	--bin					# Build only the specified binary
-	--example					# Build only the specified example
-	--test					# Build only the specified test target
-	--bench					# Build only the specified bench target
+	...cargo-flags-2
+	...cargo-flags-3
 	--profile					# Build artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
 	--target					# Target triple which compiles will be for
 	--print					# Output compiler information without compiling
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--lib					# Build only this packages library
-	--bins					# Build all binaries
-	--examples					# Build all examples
-	--tests					# Build all tests
-	--benches					# Build all benches
-	--all-targets					# Build all targets
 	--release					# Build artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
 	--unit-graph					# Output build graph in JSON (unstable)
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
 	--future-incompat-report					# Ouputs a future incompatibility report at the end of the build (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Build a packages documentation, using specified custom flags.
 extern "cargo rustdoc" [
 	--package(-p)					# Package to document
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
-	--bin					# Build only the specified binary
-	--example					# Build only the specified example
-	--test					# Build only the specified test target
-	--bench					# Build only the specified bench target
+	...cargo-flags-2
+	...cargo-flags-3
 	--profile					# Build artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
 	--target					# Build for the target triple
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--open					# Opens the docs in a browser after the operation
-	--lib					# Build only this packages library
-	--bins					# Build all binaries
-	--examples					# Build all examples
-	--tests					# Build all tests
-	--benches					# Build all benches
-	--all-targets					# Build all targets
 	--release					# Build artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
 	--unit-graph					# Output build graph in JSON (unstable)
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -708,15 +462,8 @@ extern "cargo search" [
 	--host					# DEPRECATED, renamed to --index
 	--limit					# Limit the number of results (default: 10, max: 100)
 	--registry					# Registry to use
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -728,15 +475,10 @@ extern "cargo test" [
 	--bench					# Test only the specified bench target
 	--package(-p)					# Package to run tests for
 	--exclude					# Exclude packages from the test
-	--jobs(-j)					# Number of parallel jobs, defaults to # of CPUs
+	...cargo-flags-2
 	--profile					# Build artifacts with the specified profile
-	--features					# Space or comma separated list of features to activate
 	--target					# Build for the target triple
-	--target-dir					# Directory for all generated artifacts
-	--manifest-path					# Path to Cargo.toml
-	--message-format					# Error format
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# Display one character per test instead of one line
 	--lib					# Test only this packages library unit tests
 	--bins					# Test all binaries
@@ -750,17 +492,8 @@ extern "cargo test" [
 	--all					# Alias for --workspace (deprecated)
 	--workspace					# Test all packages in the workspace
 	--release					# Build artifacts in release mode, with optimizations
-	--all-features					# Activate all available features
-	--no-default-features					# Do not activate the `default` feature
-	--ignore-rust-version					# Ignore `rust-version` specification in packages (unstable)
 	--unit-graph					# Output build graph in JSON (unstable)
 	--future-incompat-report					# Ouputs a future incompatibility report at the end of the build (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -801,15 +534,8 @@ extern "cargo uninstall" [
 	--package(-p)					# Package to uninstall
 	--bin					# Only uninstall the binary NAME
 	--root					# Directory to uninstall packages from
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -818,18 +544,11 @@ extern "cargo update" [
 	--package(-p)					# Package to update
 	--precise					# Update a single dependency to exactly PRECISE when used with -p
 	--manifest-path					# Path to Cargo.toml
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--workspace(-w)					# Only update the workspace packages
 	--aggressive					# Force updating all dependencies of SPEC as well when used with -p
 	--dry-run					# Dont actually write the lockfile
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -837,8 +556,7 @@ extern "cargo update" [
 extern "cargo vendor" [
 	--manifest-path					# Path to Cargo.toml
 	--sync(-s)					# Additional `Cargo.toml` to sync and vendor
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--no-delete					# Dont delete older crates in the vendor directory
 	--respect-source-config					# Respect `[source]` config in `.cargo/config`
@@ -847,41 +565,21 @@ extern "cargo vendor" [
 	--relative-path
 	--only-git-deps
 	--disallow-duplicates
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Check correctness of crate manifest
 extern "cargo verify-project" [
 	--manifest-path					# Path to Cargo.toml
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Show version information
 extern "cargo version" [
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
@@ -891,28 +589,14 @@ extern "cargo yank" [
 	--index					# Registry index to yank from
 	--token					# API token to use when authenticating
 	--registry					# Registry to use
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
+	...cargo-flags-1
 	--quiet(-q)					# No output printed to stdout
 	--undo					# Undo a yank, putting a version back into the index
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
 	...args
 ]
 
 # Prints this message or the help of the given subcommand(s)
 extern "cargo help" [
-	--color					# Coloring: auto, always, never
-	--config					# Override a configuration value (unstable)
-	--help(-h)					# Prints help information
-	--version(-V)					# Prints version information
-	--verbose(-v)					# Use verbose output (-vv very verbose/build.rs output)
-	--frozen					# Require Cargo.lock and cache are up to date
-	--locked					# Require Cargo.lock is up to date
-	--offline					# Run without accessing the network
+	...cargo-flags-1
 	...args
 ]
