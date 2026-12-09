@@ -1,201 +1,188 @@
-# Display help text
-extern "zef" [
+# Completions for zef, the Raku module manager, written in the completion language.
+#
+# zef reads Raku-style options: values are attached with `=` (`--to=site`, `--exclude=Foo`) and
+# a phase is skipped with `--/phase` (`--/test`). Everything is static; distribution names are
+# free text.
 
-	...args
+const zef_repositories = [
+    [value description];
+    [site "The site repository (the default)"]
+    [home "The repository in the user's home"]
+    [vendor "The vendor repository"]
+    [core "Raku's core repository"]
 ]
 
-# Install specific distributions by name or path
-extern "zef install" [
-	# all the --/ commands break the parser
-	--fetch
-	--build
-	#--/build					# Skip the building phase
-	--test
-	#--/test					# Skip the testing phase
-	--depends
-	#--/depends					# Do not fetch runtime dependencies
-	--build-depends
-	#--/build-depends					# Do not fetch build dependencies
-	--test-depends
-	#--/test-depends					# Do not fetch test dependencies
-	--force					# Ignore errors
-	--force-resolve					# Ignore errors
-	--force-fetch					# Ignore errors
-	--force-extract					# Ignore errors
-	--force-build					# Ignore errors
-	--force-test					# Ignore errors
-	--force-install					# Ignore errors
-	--dry					# Run all phases except the actual installations
-	--serial					# Install each dependency after passing testing and before building/testing the next dependency
-	--update					# Force a refresh for all module indexes or a specific ecosystem
-	#--/update					# Skip refreshing all module indexes or a specific ecosystem
-	--exclude
-	--to					# Short name or spec of CompUnit::Repository to install to
-	--install-to					# Short name or spec of CompUnit::Repository to install to
-	--upgrade
-	--deps-only					# Install only the dependency chains of the requested distributions
-	--contained					# Install all transitive and direct dependencies regardless if they are already installed globally
-	--from
-	--uninstall-from
-	...args
+# Zef shared options
+type zef-flags-1 = [
+        (--fetch | --/fetch)?  # Run or skip the fetching phase
+        (--build | --/build)?  # Run or skip the building phase
+        (--test | --/test)?  # Run or skip the testing phase
+        (--depends | --/depends)?  # Fetch runtime dependencies, or don't
+        (--build-depends | --/build-depends)?  # Fetch build dependencies, or don't
+        (--test-depends | --/test-depends)?  # Fetch test dependencies, or don't
+    --force  # Ignore errors in every phase
+    --force-resolve  # Ignore resolve errors
+    --force-fetch  # Ignore fetch errors
+    --force-extract  # Ignore extract errors
+    --force-build  # Ignore build errors
+    --force-test  # Ignore test errors
+    --force-install  # Ignore install errors
+    --dry  # Run every phase except the installation
+    --serial  # Install each dependency before building and testing the next
+        (--update[=]: string@none | --/update[=]: string@none)?  # Refresh the module indexes (or one ecosystem's), or don't
+    --exclude=<identity>*: string@none  # Exclude a dependency
+    (
+        --to=<repo>: string@$zef_repositories  # Repository to install to
+        | --install-to=<repo>: string@$zef_repositories  # Repository to install to
+    )?
+        (--error | --warn | --info | --verbose | --debug | --quiet)?  # Verbosity
+    --config-path=<file>: path  # Use this config file
+    --help(-h)  # Print help
 ]
 
-# Uninstall specific distributions
-extern "zef uninstall" [
-	--from
-	--uninstall-from
-	...args
+# Zef shared options
+type zef-flags-2 = [
+        (--error | --warn | --info | --verbose | --debug | --quiet)?  # Verbosity
+    --config-path=<file>: path  # Use this config file
+    --help(-h)  # Print help
 ]
 
-# Run tests on a given modules path
-extern "zef test" [
-	--force					# Ignore errors
-	--force-test					# Ignore errors
-	...args
+# Manage Raku distributions.
+export extern zef [
+    (
+        --help(-h)   # Print help
+        | --version  # Print the version
+    )?
 ]
 
-# Fetch and extract modules source
-extern "zef fetch" [
-	--force					# Ignore errors
-	--force-fetch					# Ignore errors
-	--update					# Force a refresh for all module indexes or a specific ecosystem
-	#--/update					# Skip refreshing all module indexes or a specific ecosystem
-	...args
+# Install distributions by name or path.
+export extern "zef install" [
+    ...zef-flags-1
+    --upgrade                                            # Upgrade installed distributions
+    --deps-only                                          # Install only the dependencies of the distributions
+    --contained                                          # Install every dependency, even those installed globally
+    --from=<repo>: string@$zef_repositories              # Repository to install from
+    --uninstall-from=<repo>: string@$zef_repositories    # Repository to uninstall from
+    ...identities: path                                  # Distribution names or paths
 ]
 
-# Run the Build.pm in a given modules path
-extern "zef build" [
-	--force					# Ignore errors
-	--force-build					# Ignore errors
-	...args
+# Uninstall distributions.
+export extern "zef uninstall" [
+    (
+        --from=<repo>: string@$zef_repositories # Repository to uninstall from
+        | --uninstall-from=<repo>: string@$zef_repositories  # Repository to uninstall from
+    )?
+    ...zef-flags-2
+    ...identities: string@none  # Distributions to uninstall
 ]
 
-# Update package indexes for repositories
-extern "zef update" [
-
-	...args
+# Run the tests in module paths.
+export extern "zef test" [
+    --force                     # Ignore errors
+    --force-test                # Ignore test errors
+    ...zef-flags-2
+    ...paths: directory         # Module paths to test
 ]
 
-# Upgrade specific distributions (or all if no arguments)
-extern "zef upgrade" [
-	--fetch
-	--build
-	#--/build					# Skip the building phase
-	--test
-	#--/test					# Skip the testing phase
-	--depends
-	#--/depends					# Do not fetch runtime dependencies
-	--build-depends
-	#--/build-depends					# Do not fetch build dependencies
-	--test-depends
-	#--/test-depends					# Do not fetch test dependencies
-	--force					# Ignore errors
-	--force-resolve					# Ignore errors
-	--force-fetch					# Ignore errors
-	--force-extract					# Ignore errors
-	--force-build					# Ignore errors
-	--force-test					# Ignore errors
-	--force-install					# Ignore errors
-	--dry					# Run all phases except the actual installations
-	--serial					# Install each dependency after passing testing and before building/testing the next dependency
-	--update					# Force a refresh for all module indexes or a specific ecosystem
-	#--/update					# Skip refreshing all module indexes or a specific ecosystem
-	--exclude
-	--to					# Short name or spec of CompUnit::Repository to install to
-	--install-to					# Short name or spec of CompUnit::Repository to install to
-	...args
+# Fetch and extract module sources.
+export extern "zef fetch" [
+    --force                     # Ignore errors
+    --force-fetch               # Ignore fetch errors
+    (--update[=]: string@none | --/update[=]: string@none)?  # Refresh the module indexes (or one ecosystem's), or don't
+    ...zef-flags-2
+    ...identities: string@none  # Distributions to fetch
 ]
 
-# Show a list of possible distribution candidates for the given terms
-extern "zef search" [
-	--update					# Force a refresh for all module indexes or a specific ecosystem
-	#--/update					# Skip refreshing all module indexes or a specific ecosystem
-	...args
+# Run Build.pm in module paths.
+export extern "zef build" [
+    --force                     # Ignore errors
+    --force-build               # Ignore build errors
+    ...zef-flags-2
+    ...paths: directory         # Module paths to build
 ]
 
-# Show detailed distribution information
-extern "zef info" [
-	--update					# Force a refresh for all module indexes or a specific ecosystem
-	#--/update					# Skip refreshing all module indexes or a specific ecosystem
-	...args
+# Fetch a distribution and open a shell in its directory.
+export extern "zef look" [
+    ...zef-flags-2
+    identity: string@none       # Distribution
 ]
 
-# Browse support urls (bugtracker etc)
-extern "zef browse" [
-	--open
-	#--/open
-	...args
+# Update the package indexes.
+export extern "zef update" [
+    ...zef-flags-2
+    ...ecosystems: string@none  # Ecosystems to refresh
 ]
 
-# List available distributions
-extern "zef list" [
-	--update					# Force a refresh for all module indexes or a specific ecosystem
-	#--/update					# Skip refreshing all module indexes or a specific ecosystem
-	--installed(-i)
-	...args
+# Upgrade distributions, all of them if none is given.
+export extern "zef upgrade" [
+    ...zef-flags-1
+    ...identities: string@none                           # Distributions to upgrade
 ]
 
-# List full dependencies for a given identity
-extern "zef depends" [
-	--depends
-	#--/depends					# Do not fetch runtime dependencies
-	--build-depends
-	#--/build-depends					# Do not fetch build dependencies
-	--test-depends
-	#--/test-depends					# Do not fetch test dependencies
-	...args
+# Search the distribution candidates for terms.
+export extern "zef search" [
+    (--update[=]: string@none | --/update[=]: string@none)?  # Refresh the module indexes (or one ecosystem's), or don't
+    ...zef-flags-2
+    ...terms: string@none       # Search terms
 ]
 
-# List all distributions directly depending on a given identity
-extern "zef rdepends" [
-	--depends
-	#--/depends					# Do not fetch runtime dependencies
-	--build-depends
-	#--/build-depends					# Do not fetch build dependencies
-	--test-depends
-	#--/test-depends					# Do not fetch test dependencies
-	...args
+# Show detailed distribution information.
+export extern "zef info" [
+    (--update[=]: string@none | --/update[=]: string@none)?  # Refresh the module indexes (or one ecosystem's), or don't
+    ...zef-flags-2
+    ...terms: string@none       # Distribution
 ]
 
-# Lookup installed module information by short-name, name-path, sha1
-extern "zef locate" [
-	--sha1
-	--confirm
-	...args
+# Open a support URL of a distribution in the browser.
+export extern "zef browse" [
+    --open                                      # Open the URL in a browser
+    ...zef-flags-2
+    identity: string@none                       # Distribution
+    type?: string@[bugtracker homepage source]  # Support URL to browse
 ]
 
-# Run smoke testing on available modules
-extern "zef smoke" [
-	--fetch
-	--build
-	#--/build					# Skip the building phase
-	--test
-	#--/test					# Skip the testing phase
-	--depends
-	#--/depends					# Do not fetch runtime dependencies
-	--build-depends
-	#--/build-depends					# Do not fetch build dependencies
-	--test-depends
-	#--/test-depends					# Do not fetch test dependencies
-	--force					# Ignore errors
-	--force-resolve					# Ignore errors
-	--force-fetch					# Ignore errors
-	--force-extract					# Ignore errors
-	--force-build					# Ignore errors
-	--force-test					# Ignore errors
-	--force-install					# Ignore errors
-	--dry					# Run all phases except the actual installations
-	--serial					# Install each dependency after passing testing and before building/testing the next dependency
-	--update					# Force a refresh for all module indexes or a specific ecosystem
-	#--/update					# Skip refreshing all module indexes or a specific ecosystem
-	--exclude
-	--to					# Short name or spec of CompUnit::Repository to install to
-	--install-to					# Short name or spec of CompUnit::Repository to install to
-	...args
+# List the known distributions, or the installed ones.
+export extern "zef list" [
+    (--update[=]: string@none | --/update[=]: string@none)?  # Refresh the module indexes (or one ecosystem's), or don't
+    --installed(-i)                            # Only list installed distributions
+    ...zef-flags-2
+    ...repositories: string@$zef_repositories  # Repositories to list
 ]
 
-# Delete directory/prefix containing matching configuration path or CURLI name
-extern "zef nuke" [
+# List every dependency of a distribution, direct and transitive.
+export extern "zef depends" [
+    (--depends | --/depends)?              # Include runtime dependencies, or don't
+    (--build-depends | --/build-depends)?  # Include build dependencies, or don't
+    (--test-depends | --/test-depends)?    # Include test dependencies, or don't
+    ...zef-flags-2
+    identity: string@none                  # Distribution
+]
 
-	...args
+# List the distributions that depend directly on a distribution.
+export extern "zef rdepends" [
+    (--depends | --/depends)?              # Include runtime dependencies, or don't
+    (--build-depends | --/build-depends)?  # Include build dependencies, or don't
+    (--test-depends | --/test-depends)?    # Include test dependencies, or don't
+    ...zef-flags-2
+    identity: string@none                  # Distribution
+]
+
+# Look up installed modules by short name, name-path or sha1.
+export extern "zef locate" [
+    --sha1                      # Treat the argument as a sha1
+    --confirm                   # Confirm the result
+    ...zef-flags-2
+    identity: string@none       # Module short name, name-path or sha1
+]
+
+# Smoke-test the available modules.
+export extern "zef smoke" [
+    ...zef-flags-1
+    ...identities: string@none                           # Distributions to smoke-test
+]
+
+# Delete a config path or a repository prefix.
+export extern "zef nuke" [
+    ...zef-flags-2
+    ...targets: string@[TempDir StoreDir RootDir home site vendor]  # Config path names or repository names
 ]
